@@ -1,0 +1,59 @@
+# Configuration for Corrosion Pixel Classifier
+# This file contains all hyperparameters and paths for training and inference
+
+# Random seed for reproducibility
+seed: 42
+
+# Data split ratios (must sum to 1.0)
+train_ratio: 0.7
+val_ratio: 0.15
+test_ratio: 0.15
+
+# Training hyperparameters
+max_epochs: 100
+batch_size: 64
+learning_rate: 0.001
+patience: 10  # Early stopping patience
+
+# Model architecture
+hidden_layers:
+  - 64
+  - 32
+  - 16
+dropout_rate: 0.15
+
+# Class names (order matters)
+class_names:
+  - H
+  - C1
+  - C2
+  - C3
+  - C4
+
+# Feature normalization ranges
+feature_ranges:
+  L: [0, 100]
+  a: [-128, 127]
+  b: [-128, 127]
+  H: [0, 360]
+  S: [0, 100]
+  V: [0, 100]
+  delta: [0, 100]
+
+# Inference settings
+inference:
+  batch_size: 10000
+  
+# Color legend for overlay (RGB)
+colors:
+  H: [0, 255, 0]       # Green
+  C1: [255, 255, 0]    # Yellow
+  C2: [255, 165, 0]    # Orange
+  C3: [255, 0, 0]      # Red
+  C4: [139, 0, 0]      # Dark Red
+
+# Paths (relative to project root)
+paths:
+  data_dir: data
+  models_dir: runs
+  output_dir: output
